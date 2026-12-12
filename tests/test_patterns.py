@@ -46,7 +46,8 @@ def test_ticket_factory_rejects_invalid_inputs() -> None:
 def test_pricing_strategies_calculate_expected_totals() -> None:
     assert PricingContext.compute("regular", 100.0, 2) == 200.0
     assert PricingContext.compute("early_bird", 100.0, 2) == 170.0
-    assert PricingContext.compute("student", 100.0, 2) == 160.0
+    assert PricingContext.compute("student", 100.0, 2) == 150.0
+    assert PricingContext.compute("student", 400.0, 10) == 3500.0  # Capped at BDT 500 discount
     assert PricingContext.compute("group", 100.0, 4) == 400.0
     assert PricingContext.compute("group", 100.0, 5) == 375.0
 

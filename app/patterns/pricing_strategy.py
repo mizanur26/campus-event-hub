@@ -40,7 +40,7 @@ class EarlyBirdPricing(PricingStrategy):
 
 
 class StudentDiscountPricing(PricingStrategy):
-    DISCOUNT_RATE = 0.20
+    DISCOUNT_RATE = 0.25
     MAX_DISCOUNT_AMOUNT = 500.0
 
     @property
