@@ -40,7 +40,7 @@ class EarlyBirdPricing(PricingStrategy):
 
 
 class StudentDiscountPricing(PricingStrategy):
-    DISCOUNT_RATE = 0.20
+    DISCOUNT_RATE = 0.25
 
     @property
     def name(self) -> str:
