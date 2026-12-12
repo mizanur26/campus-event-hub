@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusEventHub — RUET Campus Event & Ticketing System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>CampusEventHub</h1>
+      <span class="badge">CSE 3206 • RUET</span>
+    </div>
+    <nav class="nav-links">
+      <a href="/docs" target="_blank" rel="noopener">Swagger UI (/docs)</a>
+      <a href="/redoc" target="_blank" rel="noopener">ReDoc (/redoc)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Analytics KPI Row -->
+    <section class="kpi-grid" aria-label="Analytics Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Events</span>
+        <strong id="kpi-events">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Registered Users</span>
+        <strong id="kpi-users">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Confirmed Bookings</span>
+        <strong id="kpi-registrations">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Revenue (BDT)</span>
+        <strong id="kpi-revenue">0.00</strong>
+      </div>
+    </section>
+
+    <div id="status-banner" class="banner hidden" role="status"></div>
+
+    <!-- Action Forms Grid -->
+    <section class="forms-grid">
+      <!-- Module 1: User Registration -->
+      <article class="card">
+        <h2>1. Register Campus User</h2>
+        <form id="user-form">
+          <label>Full Name
+            <input id="user-name" type="text" placeholder="e.g., Dr. Kamal Uddin" required />
+          </label>
+          <label>Email
+            <input id="user-email" type="email" placeholder="e.g., kamal@ruet.ac.bd" required />
+          </label>
+          <div class="row">
+            <label>Role
+              <select id="user-role">
+                <option value="organizer">Organizer</option>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <label>Student ID (optional)
+              <input id="user-student-id" type="text" placeholder="2203001" />
+            </label>
+          </div>
+          <button id="btn-create-user" type="submit">Register User</button>
+        </form>
+      </article>
+
+      <!-- Module 2: Publish Event -->
+      <article class="card">
+        <h2>2. Publish Campus Event</h2>
+        <form id="event-form">
+          <label>Event Title
+            <input id="event-title" type="text" placeholder="RUET CSE Fest 2026" required />
+          </label>
+          <label>Description
+            <input id="event-description" type="text" placeholder="Annual tech festival & coding contest" required />
+          </label>
+          <div class="row">
+            <label>Category
+              <input id="event-category" type="text" value="Technology" required />
+            </label>
+            <label>Venue
+              <input id="event-venue" type="text" value="RUET Central Auditorium" required />
+            </label>
+          </div>
+          <div class="row">
+            <label>Capacity
+              <input id="event-capacity" type="number" min="1" value="100" required />
+            </label>
+            <label>Base Price (BDT)
+              <input id="event-price" type="number" min="0" step="0.01" value="300" required />
+            </label>
+          </div>
+          <label>Organizer
+            <select id="event-organizer"></select>
+          </label>
+          <button id="btn-create-event" type="submit">Publish Event</button>
+        </form>
+      </article>
+
+      <!-- Module 3 & 4: Ticket Booking & Payment -->
+      <article class="card">
+        <h2>3. Book Event Ticket</h2>
+        <form id="booking-form">
+          <label>Select Event
+            <select id="booking-event"></select>
+          </label>
+          <label>Select Attendee
+            <select id="booking-user"></select>
+          </label>
+          <div class="row">
+            <label>Ticket Tier (Factory)
+              <select id="booking-ticket-type">
+                <option value="standard">Standard (1.0x)</option>
+                <option value="student">Student (0.85x)</option>
+                <option value="vip">VIP (1.75x)</option>
+              </select>
+            </label>
+            <label>Discount (Strategy)
+              <select id="booking-strategy">
+                <option value="regular">Regular (0%)</option>
+                <option value="early_bird">Early Bird (15% off)</option>
+                <option value="student">Student (25% off, max 500)</option>
+                <option value="group">Group 5+ (25% off)</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Quantity
+              <input id="booking-quantity" type="number" min="1" max="20" value="1" required />
+            </label>
+            <label>Gateway (Adapter)
+              <select id="booking-provider">
+                <option value="bkash">bKash</option>
+                <option value="stripe">Stripe</option>
+              </select>
+            </label>
+          </div>
+          <button id="btn-book-ticket" type="submit">Confirm & Pay</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- Live Data Panels -->
+    <section class="data-grid">
+      <article class="card">
+        <h2>Published Campus Events</h2>
+        <div id="events-list" class="list-container">No events published yet.</div>
+      </article>
+
+      <article class="card">
+        <h2>Recent Notifications (Observer Log)</h2>
+        <div id="notifications-list" class="list-container">No notifications dispatched yet.</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
