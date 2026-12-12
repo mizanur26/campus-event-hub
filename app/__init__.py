@@ -1,0 +1,1 @@
+"""CampusEventHub application package."""
