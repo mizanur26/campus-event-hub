@@ -56,6 +56,8 @@ class EventService:
         event = self.event_repo.get_by_id(event_id)
         if not event:
             raise LookupError(f"Event {event_id} not found.")
+        if event["status"] == "cancelled":
+            raise ValueError(f"Event {event_id} is already cancelled.")
         updated = self.event_repo.update_status(event_id, "cancelled")
         assert updated is not None
         updated["booked_seats"] = self.registration_repo.count_confirmed_seats(event_id)

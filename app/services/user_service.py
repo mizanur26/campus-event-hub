@@ -13,14 +13,15 @@ class UserService:
         self.user_repo = user_repo
 
     def register_user(self, payload: UserCreate) -> dict[str, Any]:
-        existing = self.user_repo.get_by_email(payload.email)
+        normalized_email = payload.email.strip().lower()
+        existing = self.user_repo.get_by_email(normalized_email)
         if existing:
-            raise ValueError(f"Email '{payload.email}' is already registered.")
+            raise ValueError(f"Email '{normalized_email}' is already registered.")
         return self.user_repo.create(
-            name=payload.name,
-            email=payload.email,
+            name=payload.name.strip(),
+            email=normalized_email,
             role=payload.role.value,
-            student_id=payload.student_id,
+            student_id=payload.student_id.strip() if payload.student_id else None,
         )
 
     def get_user(self, user_id: int) -> dict[str, Any]:

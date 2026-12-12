@@ -147,6 +147,8 @@ def create_app(db_path: str | Path = DEFAULT_DB_PATH) -> FastAPI:
             return event_service.cancel_event(event_id)
         except LookupError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     # --- Module 3: Registrations ---
     @app.post(
