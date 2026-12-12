@@ -41,6 +41,7 @@ class EarlyBirdPricing(PricingStrategy):
 
 class StudentDiscountPricing(PricingStrategy):
     DISCOUNT_RATE = 0.25
+    MAX_DISCOUNT_AMOUNT = 500.0
 
     @property
     def name(self) -> str:
@@ -48,7 +49,7 @@ class StudentDiscountPricing(PricingStrategy):
 
     def calculate_total(self, unit_price: float, quantity: int) -> float:
         subtotal = unit_price * quantity
-        discount = subtotal * self.DISCOUNT_RATE
+        discount = min(subtotal * self.DISCOUNT_RATE, self.MAX_DISCOUNT_AMOUNT)
         return round(subtotal - discount, 2)
 
 
